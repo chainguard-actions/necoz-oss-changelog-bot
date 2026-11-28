@@ -1,0 +1,46 @@
+name: Test prompt/provider options fall back without provider key
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+      - name: Create instructions file
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/act-test-prompt"
+          printf 'Group entries by user impact.\n' > "$GITHUB_WORKSPACE/act-test-prompt/instructions.md"
+      - id: action
+        uses: .
+        env:
+          OPENAI_API_KEY: ''
+        with:
+          provider: openai
+          language: ja
+          audience: user
+          instructions: 'Keep bullets short.'
+          instructions-file: act-test-prompt/instructions.md
+          release-body: 'Extra release body note.'
+          base-branch: main
+          require-provider: 'false'
+          fail-on-llm-error: 'false'
+          output: stdout
+          release-tag: HEAD
+          release-name: 6.6.6
+      - name: Assert fallback release-notes generated
+        env:
+          NOTES: ${{ steps.action.outputs.release-notes }}
+        run: |
+          echo "release-notes:"
+          echo "$NOTES"
+          if [ -z "$(echo "$NOTES" | tr -d '[:space:]')" ]; then
+            echo "FAIL: release-notes output is empty"
+            exit 1
+          fi
+          if ! echo "$NOTES" | grep -q '6\.6\.6'; then
+            echo "FAIL: release-notes does not mention release name 6.6.6"
+            exit 1
+          fi
+          echo "PASS"
