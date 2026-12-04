@@ -4,9 +4,8 @@
   "version": "v0.13.0",
   "commit_sha": "efe221418b57b6a1c527c0c3d7299390dfe10920",
   "url": "https://github.com/necoz-oss/changelog-bot",
-  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
   "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
   "test_agent_version": "2",
-  "harden_agent_version": "2",
-  "dependency_fingerprint": "sha256:b9d8e1f3c59860a6dde2a635876d4c9a88a969c82f2bcc248f2b1b32d2e10cc3"
+  "harden_agent_version": "2"
 }

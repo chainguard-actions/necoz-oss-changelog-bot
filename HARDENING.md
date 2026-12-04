@@ -4,7 +4,7 @@
 
 > This file was generated automatically by the hardening agent.
 
-**Policy SHA:** `d636be7e43ef829af6e853da6b3c7566db9f72fe`
+**Policy SHA:** `374911c4be584df24e6da57af2d990570ef0f859`
 
 **Test Policy SHA:** `843adf9e4b8f85d0c08b27b9d0b09dd094b54702`
 
@@ -16,7 +16,7 @@ Action **necoz-oss--changelog-bot/v0.13.0** was hardened automatically. 1 findin
 
 ### unpinned-uses (severity: high)
 
-action.yml references an action by a mutable tag rather than a full 40-character commit SHA: `uses: actions/setup-node@v7`. Pin it to the commit SHA, e.g. `actions/setup-node@<40-hex-sha> # v7`.
+action.yml composite step references an action by a mutable tag rather than a full 40-character commit SHA: 'uses: actions/setup-node@v7'. Pin it to a commit SHA, for example 'actions/setup-node@<sha> # v7'.
 
 Locations:
 
@@ -30,5 +30,5 @@ Locations:
 
 **Notes:**
 
-Pinned actions/setup-node@v7 in action.yml to commit 949feb2413d6458794dcd2491c4babbbce0c15c1 and kept '# v7' as a comment. I got the SHA from lookup_action_sha. A search turned up no other uses: references in the action's .yml files. Nothing was run to test the change.
+Pinned actions/setup-node@v7 in action.yml to full SHA 949feb2413d6458794dcd2491c4babbbce0c15c1 (# v7), resolved with lookup_action_sha. There are no other uses: references in the action.
 
