@@ -1,6 +1,16 @@
 {
   "owner": "necoz-oss",
   "repo": "changelog-bot",
-  "version": "",
-  "url": "https://github.com/necoz-oss/changelog-bot"
+  "version": "v0.13.1",
+  "commit_sha": "fdba47b3dcbd62a3a21add238d7d63b7c454b96f",
+  "url": "https://github.com/necoz-oss/changelog-bot",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
+  "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
+  "test_agent_version": "2",
+  "harden_agent_version": "2",
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/necoz-oss/changelog-bot/v0.13.1/sha256-f17baa49dda967acf06efeed3a733a4d9427dc39346301ceda2d7f8aa9e64383.tar.gz",
+    "sha256": "f17baa49dda967acf06efeed3a733a4d9427dc39346301ceda2d7f8aa9e64383",
+    "size_bytes": 121366
+  }
 }
