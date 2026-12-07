@@ -4,9 +4,13 @@
   "version": "v0.11.1",
   "commit_sha": "feae0882e731e105e8124529939655c4bc49a695",
   "url": "https://github.com/nyaomaru/changelog-bot",
-  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
   "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
   "test_agent_version": "2",
   "harden_agent_version": "2",
-  "dependency_fingerprint": "sha256:de32049560b676cbc7a85d82ccbceba72600f813ba44a3ad6e424944dae6a3c8"
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/necoz-oss/changelog-bot/v0.11.1/sha256-83222c805b3eb42b341b58528f5047299f006ebd4355a99e0f287d71b63e2062.tar.gz",
+    "sha256": "83222c805b3eb42b341b58528f5047299f006ebd4355a99e0f287d71b63e2062",
+    "size_bytes": 101690
+  }
 }
