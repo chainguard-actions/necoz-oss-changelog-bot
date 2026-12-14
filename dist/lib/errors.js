@@ -1,0 +1,86 @@
+/**
+ * Centralized, typed error hierarchy with exit code mapping.
+ * WHY: Provide actionable, consistent failures and predictable process exits.
+ */
+import { EXIT_DATA, EXIT_LLM, EXIT_USAGE, EXIT_VALIDATION, } from '../constants/errors.js';
+import { isInstanceOf } from '../utils/is.js';
+import { HttpError } from '../types/http.js';
+/** Base application error with optional exit code hint. */
+export class AppError extends Error {
+    /** Optional suggested process exit code. */
+    exitCode;
+    constructor(message, exitCode) {
+        super(message);
+        this.name = new.target.name;
+        this.exitCode = exitCode;
+    }
+}
+const isAppError = isInstanceOf(AppError);
+/** Misconfiguration or invalid CLI/env/config values. */
+export class ConfigError extends AppError {
+    constructor(message) {
+        super(message, EXIT_USAGE);
+    }
+}
+/** Git interaction failures or invalid repository state. */
+export class GitError extends AppError {
+    constructor(message) {
+        super(message, EXIT_DATA);
+    }
+}
+/** LLM provider/network/API problems. */
+export class LlmError extends AppError {
+    constructor(message) {
+        super(message, EXIT_LLM);
+    }
+}
+/** Output validation problems (schema mismatch). */
+export class ValidationError extends AppError {
+    constructor(message) {
+        super(message, EXIT_VALIDATION);
+    }
+}
+/** Release data completeness or integrity validation failure. */
+export class ReleaseValidationError extends AppError {
+    constructor(message) {
+        super(message, EXIT_VALIDATION);
+    }
+}
+/** Committed changelog drift detected by `--check`. */
+export class ChangelogDriftError extends AppError {
+    constructor(message) {
+        super(message, EXIT_DATA);
+    }
+}
+/**
+ * Existing release section that cannot be regenerated without losing content.
+ * WHY: Shares the drift exit code so CI fails the same way, but stays a
+ * separate class with its own message so users can tell it from drift.
+ */
+export class ChangelogConflictError extends AppError {
+    constructor(message) {
+        super(message, EXIT_DATA);
+    }
+}
+/**
+ * Format a provider failure for logs, fallback notes, and strict-mode errors.
+ * @param error Value thrown by a provider or its response parser.
+ * @returns A diagnostic containing only known safe information.
+ */
+export function describeProviderFailure(error) {
+    // Provider exceptions and their causes can contain raw payload fragments.
+    return error instanceof HttpError
+        ? error.message
+        : 'Provider request or response processing failed';
+}
+/**
+ * Map unknown errors to a stable process exit code.
+ * @param error Arbitrary thrown value.
+ * @returns Exit code to use with `process.exit`.
+ */
+export function mapErrorToExitCode(error) {
+    if (isAppError(error))
+        return error.exitCode ?? 1;
+    // Default nonzero exit code for untyped errors.
+    return 1;
+}
